@@ -1,0 +1,112 @@
+{
+    "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+    "$id": "entry-points.json",
+    "entryPoints": [
+        {
+            "filePath": "agent",
+            "uniqueId": "f7dba089-6c7f-4f61-bb83-817ce3d9571b",
+            "type": "agent",
+            "input": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "title": "Query",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "query"
+                ]
+            },
+            "output": {
+                "type": "object",
+                "properties": {
+                    "answer": {
+                        "default": null,
+                        "title": "Answer",
+                        "type": "string"
+                    }
+                },
+                "required": []
+            },
+            "graph": {
+                "nodes": [
+                    {
+                        "id": "__start__",
+                        "name": "__start__",
+                        "type": "__start__",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "call_llm",
+                        "name": "call_llm",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "tool_node",
+                        "name": "tool_node",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "output_node",
+                        "name": "output_node",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "initial_state",
+                        "name": "initial_state",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "__end__",
+                        "name": "__end__",
+                        "type": "__end__",
+                        "subgraph": null,
+                        "metadata": {}
+                    }
+                ],
+                "edges": [
+                    {
+                        "source": "__start__",
+                        "target": "initial_state",
+                        "label": null
+                    },
+                    {
+                        "source": "call_llm",
+                        "target": "output_node",
+                        "label": null
+                    },
+                    {
+                        "source": "call_llm",
+                        "target": "tool_node",
+                        "label": null
+                    },
+                    {
+                        "source": "initial_state",
+                        "target": "call_llm",
+                        "label": null
+                    },
+                    {
+                        "source": "tool_node",
+                        "target": "call_llm",
+                        "label": null
+                    },
+                    {
+                        "source": "output_node",
+                        "target": "__end__",
+                        "label": null
+                    }
+                ]
+            }
+        }
+    ]
+}
